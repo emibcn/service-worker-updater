@@ -130,7 +130,7 @@ test('an announced registration without a waiting worker does not trigger a relo
 })
 
 test('handles a controller change as soon as the default message is sent', () => {
-  const log = jest.spyOn(console, 'log').mockReturnValue(undefined)
+  const log = jest.spyOn(console, 'log').mockReset()
   const { button } = renderUpdater()
   announce({ postMessage: jest.fn(changeController) })
 
